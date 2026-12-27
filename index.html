@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안심모자이크 — 사진 개인정보·EXIF 위치정보 가리기 무료 웹툴</title>
+<meta name="description" content="사진 속 이름·전화번호·주소·계좌번호를 모자이크·블러·박스·스티커로 가리고, 저장할 때 EXIF·GPS 위치정보까지 자동으로 지워 주는 무료 웹툴. 모든 처리는 내 브라우저 안에서만 하고 서버로 보내지 않아요.">
+<meta name="keywords" content="모자이크, 사진 가리기, 개인정보 가리기, 사진 모자이크, EXIF 삭제, GPS 위치정보 삭제, 이미지 블러, 무료 웹툴, 모자이크 프로그램">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://yuseonghwang.github.io/safe-mosaic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="안심모자이크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="안심모자이크 — 사진 개인정보·EXIF 위치정보 가리기">
+<meta property="og:description" content="이름·전화번호·주소·계좌번호는 가리고, EXIF·GPS 위치정보는 저장할 때 자동으로 삭제. 설치·회원가입·광고 없는 무료 웹툴.">
+<meta property="og:url" content="https://yuseonghwang.github.io/safe-mosaic/">
+<meta property="og:image" content="https://yuseonghwang.github.io/safe-mosaic/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="안심모자이크 — 사진 속 개인정보와 GPS 위치정보를 가려 주는 무료 웹툴">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="안심모자이크 — 사진 개인정보·EXIF 위치정보 가리기">
+<meta name="twitter:description" content="사진 속 개인정보는 드래그로 가리고, EXIF·GPS는 저장할 때 자동 삭제. 100% 브라우저 처리 무료 웹툴.">
+<meta name="twitter:image" content="https://yuseonghwang.github.io/safe-mosaic/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 11l17 7v12c0 11-7 19-17 23-10-4-17-12-17-23V18l17-7z' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='23' y='27' width='7' height='7' fill='%23ffffff'/%3E%3Crect x='34' y='27' width='7' height='7' fill='%23ffffff'/%3E%3Crect x='28' y='38' width='8' height='7' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "안심모자이크",
+  "alternateName": "Safe Mosaic",
+  "url": "https://yuseonghwang.github.io/safe-mosaic/",
+  "description": "사진 속 이름·전화번호·주소·계좌번호를 모자이크·블러·검정 박스·안내 스티커로 가리고, 저장할 때 EXIF·GPS 위치정보까지 자동으로 지워 주는 무료 웹툴. 모든 처리는 브라우저 안에서만 이루어집니다.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "browserRequirements": "HTML5 Canvas를 지원하는 최신 브라우저",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "모자이크·블러·검정 박스·안내 스티커로 사진 개인정보 가리기",
+    "JPEG EXIF·GPS 위치정보 간이 확인",
+    "저장 시 EXIF·GPS·기기 정보 자동 삭제",
+    "PNG·JPG·WEBP 내보내기",
+    "100% 브라우저 로컬 처리"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 무료인가요? 설치나 회원가입이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 설치·회원가입·광고 없이 브라우저에서 바로 여는 무료 웹툴이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 처리는 지금 쓰는 브라우저 안(Canvas)에서만 이루어지고, 외부로 보내는 요청이 0건이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "저장하면 위치정보(EXIF·GPS)도 지워지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 사진을 Canvas에 새로 그려 저장하기 때문에 원본의 EXIF·GPS·촬영 기기·촬영 시각 같은 메타데이터가 모두 빠져요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가린 곳을 되돌릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가린 영역을 지우거나 실행 취소하면 원본이 다시 보여요. 다만 이미 저장한 파일은 되돌릴 수 없어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰에서도 손가락으로 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 사진 위를 손가락으로 밀어서 가릴 영역을 지정할 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 파일을 불러올 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG, JPG, JPEG, WEBP 이미지를 불러올 수 있어요. 파일 크기는 20MB까지 지원해요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#upload-section">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <span class="brand-name">안심모자이크</span>
+    </div>
+    <span class="top-chip">100% 브라우저 처리 · 무료</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">사진 개인정보 가리기 · 위치정보 삭제</p>
+    <h1>안심모자이크</h1>
+    <p class="hero-sub">사진 속 <strong>이름·전화번호·주소·계좌번호</strong>를 드래그 한 번으로 가리고,<br class="br-pc"> 저장할 때 <strong>EXIF·GPS 위치정보</strong>까지 자동으로 지워요.</p>
+    <ul class="hero-feats">
+      <li>모자이크 · 블러 · 검은 박스 · 안내 스티커</li>
+      <li>EXIF · GPS 100% 자동 삭제</li>
+      <li>서버 전송 0 · 설치·회원가입 없음</li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap main" id="main">
+
+  <!-- 1. 사진 불러오기 -->
+  <section id="upload-section" class="card upload-card" aria-labelledby="upload-title">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">1</span>
+      <h2 id="upload-title">사진 불러오기</h2>
+    </div>
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="사진 파일 고르기 또는 여기에 끌어다 놓기">
+      <div class="dz-idle">
+        <svg class="dz-icon" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        <p class="dz-title">사진을 여기에 끌어다 놓으세요</p>
+        <p class="dz-sub">또는 눌러서 파일 고르기 · PNG · JPG · JPEG · WEBP · 최대 20MB</p>
+      </div>
+      <div class="dz-loaded" id="dz-loaded" hidden>
+        <svg class="dz-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>
+        <div class="dz-loaded-text">
+          <p class="dz-title" id="dz-loaded-name">sample_invoice.png</p>
+          <p class="dz-sub">다른 사진으로 바꾸려면 여기에 끌어다 놓거나 아래 버튼을 누르세요</p>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+    <div class="upload-actions">
+      <button type="button" id="btn-pick" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"/></svg>
+        파일 선택
+      </button>
+      <button type="button" id="btn-sample" class="btn btn-sample">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg>
+        샘플 이미지로 체험
+      </button>
+    </div>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
+  </section>
+
+  <!-- 2. 편집기 -->
+  <section id="editor-section" class="card editor-card" aria-labelledby="editor-title" hidden>
+    <div class="section-head">
+      <span class="step" aria-hidden="true">2</span>
+      <h2 id="editor-title">가릴 곳 드래그해서 가리기</h2>
+      <span class="privacy-badge" id="privacy-badge">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        저장 시 EXIF·GPS·기기 정보 100% 자동 삭제
+      </span>
+    </div>
+    <div class="editor-grid">
+      <div class="canvas-col">
+        <div class="canvas-stage" id="canvas-stage">
+          <canvas id="canvas" aria-label="사진 편집 캔버스 — 드래그해서 가릴 영역을 지정하세요"></canvas>
+          <div class="stage-hint" id="stage-hint">드래그해서 가릴 영역을 지정하세요</div>
+        </div>
+        <div class="canvas-bar">
+          <button type="button" id="btn-compare" class="btn btn-compare" aria-pressed="false">원본과 비교</button>
+          <span class="canvas-meta" id="canvas-meta">—</span>
+        </div>
+      </div>
+      <aside class="tools-col" aria-label="가리기 도구">
+        <div class="tool-block">
+          <h3 class="tool-title">가리기 스타일</h3>
+          <div class="style-grid" role="group" aria-label="가리기 스타일 선택">
+            <button type="button" class="style-btn is-active" id="style-mosaic" data-style="mosaic" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="1" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+              <span>모자이크</span>
+            </button>
+            <button type="button" class="style-btn" id="style-blur" data-style="blur" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="5" opacity=".35"/><circle cx="12" cy="12" r="5" opacity=".55"/><circle cx="16" cy="12" r="5" opacity=".8"/></svg>
+              <span>블러</span>
+            </button>
+            <button type="button" class="style-btn" id="style-black" data-style="black" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/></svg>
+              <span>검은 박스</span>
+            </button>
+            <button type="button" class="style-btn" id="style-sticker" data-style="sticker" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v8l-5 5H6a2 2 0 01-2-2V6z"/><path d="M14 19v-4a1 1 0 011-1h4"/></svg>
+              <span>안내 스티커</span>
+            </button>
+          </div>
+          <label class="field-label" for="strength"><span id="strength-label">모자이크 블록 크기</span> <output id="strength-value" for="strength">20px</output></label>
+          <input type="range" id="strength" min="6" max="60" step="2" value="20">
+          <p class="field-help" id="strength-help">블록이 클수록 더 거칠게 가려져요.</p>
+        </div>
+        <div class="tool-block">
+          <h3 class="tool-title">영역 관리</h3>
+          <div class="action-grid">
+            <button type="button" id="btn-undo" class="btn btn-sm" disabled>↶ 실행 취소</button>
+            <button type="button" id="btn-delete-last" class="btn btn-sm" disabled>마지막 영역 삭제</button>
+            <button type="button" id="btn-clear" class="btn btn-sm btn-danger" disabled>전체 초기화</button>
+          </div>
+          <p class="mask-count">가린 영역 <strong id="stat-masks">0</strong>곳</p>
+          <ol id="mask-list" class="mask-list" aria-live="polite"></ol>
+          <p id="mask-empty" class="mask-empty">아직 가린 영역이 없어요. 사진 위를 드래그해 보세요.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. 정보 확인 & 저장 -->
+  <section id="export-section" class="card export-card" aria-labelledby="export-title" hidden>
+    <div class="section-head">
+      <span class="step" aria-hidden="true">3</span>
+      <h2 id="export-title">정보 확인 &amp; 저장</h2>
+    </div>
+    <div class="export-grid">
+      <div class="panel info-block">
+        <h3 class="tool-title">불러온 사진</h3>
+        <dl class="file-info">
+          <div><dt>파일 이름</dt><dd id="file-name">—</dd></div>
+          <div><dt>형식</dt><dd id="info-type">—</dd></div>
+          <div><dt>해상도</dt><dd id="info-dims">—</dd></div>
+          <div><dt>용량</dt><dd id="info-size">—</dd></div>
+        </dl>
+      </div>
+      <div class="panel exif-block">
+        <h3 class="tool-title">EXIF · GPS 개인정보 검사</h3>
+        <p class="exif-badge" id="exif-badge">확인 중…</p>
+        <ul class="exif-list" id="exif-list"></ul>
+        <p class="exif-note" id="exif-note">사진을 저장하면 Canvas에 새로 그려 저장하기 때문에 원본의 <strong>EXIF · GPS · 촬영 기기 · 촬영 시각</strong>이 <strong>100% 자동 삭제</strong>돼요. JPEG의 EXIF·GPS는 불러올 때 간이로 읽어 보여 드립니다.</p>
+      </div>
+      <div class="panel save-block">
+        <h3 class="tool-title">저장 형식</h3>
+        <div class="export-btns">
+          <button type="button" id="btn-download-png" class="btn btn-primary" data-format="png">PNG로 저장</button>
+          <button type="button" id="btn-download-jpg" class="btn" data-format="jpg">JPG로 저장</button>
+          <button type="button" id="btn-download-webp" class="btn" data-format="webp">WEBP로 저장</button>
+        </div>
+        <label class="field-label" for="quality"><span>JPG · WebP 품질</span> <output id="quality-value" for="quality">92</output></label>
+        <input type="range" id="quality" min="60" max="100" step="2" value="92">
+        <p class="out-name">저장 파일 이름 <strong id="out-name">—</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사용 방법 -->
+  <section class="card guide-card" aria-labelledby="guide-title">
+    <div class="section-head">
+      <h2 id="guide-title">사용법 3단계</h2>
+    </div>
+    <ol class="guide-steps">
+      <li>
+        <span class="guide-num" aria-hidden="true">1</span>
+        <div>
+          <h3>사진 불러오기</h3>
+          <p>사진을 끌어다 놓거나 <strong>파일 선택</strong>을 누르세요. 사진이 없으면 <strong>샘플 이미지로 체험</strong>을 눌러 가상 송장으로 바로 해 볼 수 있어요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="guide-num" aria-hidden="true">2</span>
+        <div>
+          <h3>가릴 곳 드래그</h3>
+          <p>가리기 스타일을 고르고 사진 위에서 가릴 곳을 드래그하세요. 원하는 만큼 여러 곳을 가릴 수 있고 <strong>원본과 비교</strong>도 돼요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="guide-num" aria-hidden="true">3</span>
+        <div>
+          <h3>저장하기</h3>
+          <p>PNG · JPG · WEBP 중 원하는 형식으로 저장하세요. 저장 파일에는 <strong>EXIF·GPS 위치정보가 들어가지 않아요</strong>.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 보안 안내 -->
+  <section class="card safe-card" aria-labelledby="safe-title">
+    <div class="section-head">
+      <h2 id="safe-title">왜 안심하고 써도 되나요?</h2>
+    </div>
+    <ul class="safe-list">
+      <li><strong>서버로 보내지 않아요.</strong> 사진은 지금 쓰는 브라우저 안(Canvas)에서만 읽고 그리고 저장해요. 외부 CDN·폰트·광고·추적 스크립트·API 요청이 0건이에요.</li>
+      <li><strong>저장하면 메타데이터가 모두 빠져요.</strong> 사진을 Canvas에 새로 그려 PNG·JPG·WEBP로 다시 저장하기 때문에 EXIF·GPS 좌표·촬영 기기·촬영 시각·소프트웨어 정보가 100% 삭제돼요.</li>
+      <li><strong>저장하지 않아요.</strong> 쿠키나 브라우저 저장소를 쓰지 않아 페이지를 새로고침하면 사진과 가린 영역이 모두 사라져요.</li>
+      <li><strong>무료예요.</strong> 설치·회원가입·광고 없이 주소만 열면 바로 쓸 수 있어요.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card faq-card" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+    </div>
+    <details open>
+      <summary>정말 무료인가요? 설치나 회원가입이 필요한가요?</summary>
+      <p>네. 설치·회원가입·광고 없이 브라우저에서 바로 여는 무료 웹툴이에요.</p>
+    </details>
+    <details>
+      <summary>사진이 서버로 올라가나요?</summary>
+      <p>아니요. 모든 처리는 지금 쓰는 브라우저 안(Canvas)에서만 이루어지고, 외부로 보내는 요청이 0건이에요.</p>
+    </details>
+    <details>
+      <summary>저장하면 위치정보(EXIF·GPS)도 지워지나요?</summary>
+      <p>네. 사진을 Canvas에 새로 그려 저장하기 때문에 원본의 EXIF·GPS·촬영 기기·촬영 시각 같은 메타데이터가 모두 빠져요.</p>
+    </details>
+    <details>
+      <summary>가린 곳을 되돌릴 수 있나요?</summary>
+      <p>가린 영역을 지우거나 실행 취소하면 원본이 다시 보여요. 다만 이미 저장한 파일은 되돌릴 수 없어요.</p>
+    </details>
+    <details>
+      <summary>휴대폰에서도 손가락으로 되나요?</summary>
+      <p>네. 사진 위를 손가락으로 밀어서 가릴 영역을 지정할 수 있어요.</p>
+    </details>
+    <details>
+      <summary>어떤 파일을 불러올 수 있나요?</summary>
+      <p>PNG, JPG, JPEG, WEBP 이미지를 불러올 수 있어요. 파일 크기는 20MB까지 지원해요.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-strong">안심모자이크 — 사진은 서버로 가지 않아요.</p>
+    <p>모든 처리는 브라우저 안에서만 · 설치 없음 · 회원가입 없음 · 광고 없음 · 무료</p>
+  </div>
+</footer>
+
+<noscript>
+  <p class="noscript">안심모자이크는 JavaScript로 사진을 브라우저 안에서만 처리해요. 브라우저에서 JavaScript를 켜 주세요.</p>
+</noscript>
+</body>
+</html>
